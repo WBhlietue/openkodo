@@ -224,7 +224,9 @@ export default function (pi) {
           const cost = priced.get(model.id)
           return cost ? { ...model, cost } : model
         })
-      if (JSON.stringify(live) !== JSON.stringify(SNAPSHOT)) {
+      const snapshotIds = SNAPSHOT.map((m) => m.id).sort().join(',')
+      const liveIds = live.map((m) => m.id).sort().join(',')
+      if (snapshotIds !== liveIds) {
         pi.registerProvider(PROVIDER_ID, provider(live))
       }
     } catch {}
